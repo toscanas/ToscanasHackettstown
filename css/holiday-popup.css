@@ -11,6 +11,9 @@ two "Holiday menu popup" blocks in index.html.
 }
 
 .holiday-popup {
+  --holiday-gold: #d8bd84;
+  --holiday-green: #69814d;
+
   position: fixed;
   inset: 0;
   width: 100%;
@@ -18,10 +21,11 @@ two "Holiday menu popup" blocks in index.html.
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 20px;
+  padding: 28px 24px;
   border: 0;
   box-sizing: border-box;
   background: transparent;
+  color: #fff;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -31,7 +35,10 @@ two "Holiday menu popup" blocks in index.html.
 }
 
 .holiday-popup::backdrop {
-  background: rgba(0, 0, 0, 0.9);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(62, 78, 44, 0.94), rgba(11, 14, 9, 0.96) 75%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 /* Stop the page behind the popup from scrolling while it is open. */
@@ -39,66 +46,199 @@ html.holiday-popup-open {
   overflow: hidden;
 }
 
-/* margin: auto centres the menus when they fit and lets them scroll from
-   the top when they do not (align-items: center would clip the top). */
-.holiday-popup__content {
+/* margin: auto centres the popup when it fits and lets it scroll from the
+   top when it does not (align-items: center would clip the top). */
+.holiday-popup__inner {
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 16px;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
   width: 100%;
-  max-width: 1400px;
+  max-width: 1280px;
   margin: auto;
 }
 
-.holiday-popup__content img {
+/*[ Heading ]
+-----------------------------------------------------------*/
+.holiday-popup__header {
+  text-align: center;
+}
+
+.holiday-popup__eyebrow {
+  margin: 0 0 6px;
+  padding-left: 7px; /* balances the trailing letter-spacing */
+  font-family: Poppins, Poppins-Regular, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  color: var(--holiday-gold);
+}
+
+.holiday-popup__title {
+  margin: 0;
+  font-family: Courgette, Courgette-Regular, cursive;
+  font-size: clamp(38px, 5.2vw, 62px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* The title takes focus when the popup opens so screen readers announce it. */
+.holiday-popup__title:focus {
+  outline: none;
+}
+
+.holiday-popup__ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.holiday-popup__ornament::before,
+.holiday-popup__ornament::after {
+  content: "";
+  width: 84px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--holiday-gold));
+}
+
+.holiday-popup__ornament::after {
+  background: linear-gradient(to left, transparent, var(--holiday-gold));
+}
+
+.holiday-popup__ornament span {
+  width: 8px;
+  height: 8px;
+  background: var(--holiday-gold);
+  transform: rotate(45deg);
+}
+
+/*[ Menu pages ]
+-----------------------------------------------------------*/
+.holiday-popup__pages {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 26px;
+  width: 100%;
+}
+
+/* Fit both pages on screen when there is room, but never shrink them so
+   far that the menu is unreadable: below that the popup scrolls instead. */
+.holiday-popup__pages img {
   display: block;
-  width: calc(50% - 8px);
+  flex: none;
+  width: auto;
   height: auto;
-  max-height: calc(100vh - 40px);
-  object-fit: contain;
-  border-radius: 5px;
+  max-width: calc(50% - 13px);
+  max-height: max(600px, calc(100vh - 304px));
+  background: #fff;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px rgba(216, 189, 132, 0.55),
+    0 0 0 7px rgba(255, 255, 255, 0.06),
+    0 26px 60px rgba(0, 0, 0, 0.55);
+}
+
+/*[ Buttons ]
+-----------------------------------------------------------*/
+.holiday-popup__continue {
+  padding: 15px 38px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: #333;
+  font-family: Montserrat, Montserrat-Regular, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+.holiday-popup__continue:hover {
+  background: var(--holiday-green);
+  color: #fff;
 }
 
 .holiday-popup__close {
   position: fixed;
-  top: 15px;
-  right: 15px;
+  top: 18px;
+  right: 18px;
   z-index: 1;
   width: 44px;
   height: 44px;
-  padding: 0;
-  border: 0;
+  padding: 0 0 3px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 50%;
-  background: #fff;
-  color: #000;
+  background: rgba(20, 26, 15, 0.6);
+  color: #fff;
   font-size: 28px;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.33);
+  transition: background-color 0.4s, border-color 0.4s;
 }
 
 .holiday-popup__close:hover {
-  background: #e6e6e6;
+  background: var(--holiday-green);
+  border-color: var(--holiday-green);
 }
 
-.holiday-popup__close:focus-visible {
-  outline: 3px solid #fff;
+.holiday-popup__close:focus-visible,
+.holiday-popup__continue:focus-visible {
+  outline: 2px solid var(--holiday-gold);
   outline-offset: 3px;
 }
 
+/*[ Entrance ]
+-----------------------------------------------------------*/
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-popup[open]::backdrop {
+    animation: holiday-popup-fade 0.45s ease-out both;
+  }
+
+  .holiday-popup[open] .holiday-popup__inner {
+    animation: holiday-popup-rise 0.6s ease-out both;
+  }
+}
+
+@keyframes holiday-popup-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes holiday-popup-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/*[ Small screens ]
+-----------------------------------------------------------*/
 @media (max-width: 768px) {
   .holiday-popup {
-    padding: 70px 15px 20px;
+    padding: 72px 16px 32px;
   }
 
-  .holiday-popup__content {
+  .holiday-popup__inner {
+    gap: 24px;
+  }
+
+  .holiday-popup__pages {
     flex-direction: column;
     align-items: center;
+    gap: 20px;
   }
 
-  .holiday-popup__content img {
+  .holiday-popup__pages img {
     width: 100%;
+    max-width: 100%;
     max-height: none;
   }
 }

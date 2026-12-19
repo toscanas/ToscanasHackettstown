@@ -1,29 +1,11 @@
 /*[ Holiday menu popup ]
 ===========================================================
-Shows the holiday menu once per browser session. Seasonal: see the note
-in css/holiday-popup.css for how to retire it. */
+Shows the holiday menu every time the home page is opened. Seasonal: see
+the note in css/holiday-popup.css for how to retire it. */
 (function () {
     "use strict";
 
-    var STORAGE_KEY = "holidayMenuSeen";
     var OPEN_CLASS = "holiday-popup-open";
-
-    function alreadySeen() {
-        try {
-            return sessionStorage.getItem(STORAGE_KEY) === "true";
-        } catch (e) {
-            // Storage can be blocked (private browsing, strict settings).
-            return false;
-        }
-    }
-
-    function markSeen() {
-        try {
-            sessionStorage.setItem(STORAGE_KEY, "true");
-        } catch (e) {
-            // Nothing to do: the popup will simply show again next page load.
-        }
-    }
 
     function init() {
         var popup = document.getElementById("holidayPopup");
@@ -33,23 +15,40 @@ in css/holiday-popup.css for how to retire it. */
             return;
         }
 
-        // Fires for the close button, a click outside the menus and the Esc key.
+        function open() {
+            if (popup.open) {
+                return;
+            }
+            document.documentElement.classList.add(OPEN_CLASS);
+            popup.showModal();
+            popup.scrollTop = 0;
+        }
+
+        // Fires for the buttons, a click outside the menu and the Esc key.
         popup.addEventListener("close", function () {
             document.documentElement.classList.remove(OPEN_CLASS);
-            markSeen();
         });
 
-        // Any click that is not on a menu page closes the popup.
+        // The close buttons, or a click on the dark area around the menu, close it.
         popup.addEventListener("click", function (event) {
-            if (!event.target.closest("img")) {
+            var target = event.target;
+            var onCloseControl = target.closest("[data-holiday-close]");
+            var onContent = target.closest("img, .holiday-popup__header");
+
+            if (onCloseControl || !onContent) {
                 popup.close();
             }
         });
 
-        if (!alreadySeen()) {
-            document.documentElement.classList.add(OPEN_CLASS);
-            popup.showModal();
-        }
+        open();
+
+        // Coming back with the browser's Back button can restore the page
+        // without reloading it, so show the popup again in that case too.
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) {
+                open();
+            }
+        });
     }
 
     if (document.readyState === "loading") {

@@ -640,12 +640,22 @@
 
 
 	<!-- Holiday menu popup -->
-	<dialog id="holidayPopup" class="holiday-popup" aria-label="Toscana Holiday Menu">
-		<button type="button" class="holiday-popup__close" aria-label="Close holiday menu">&times;</button>
+	<dialog id="holidayPopup" class="holiday-popup" aria-labelledby="holidayPopupTitle">
+		<button type="button" class="holiday-popup__close" data-holiday-close aria-label="Close holiday menu">&times;</button>
 
-		<div class="holiday-popup__content">
-			<img src="menus/HolidayMenu1.jpg" width="719" height="935" alt="Toscana Holiday Menu, page 1: appetizers, salads and soups">
-			<img src="menus/HolidayMenu2.jpg" width="726" height="945" alt="Toscana Holiday Menu, page 2: pasta, second courses and seafood">
+		<div class="holiday-popup__inner">
+			<header class="holiday-popup__header">
+				<p class="holiday-popup__eyebrow">Toscana</p>
+				<h2 class="holiday-popup__title" id="holidayPopupTitle" tabindex="-1" autofocus>Our Holiday Menu</h2>
+				<span class="holiday-popup__ornament" aria-hidden="true"><span></span></span>
+			</header>
+
+			<div class="holiday-popup__pages">
+				<img src="menus/HolidayMenu1.jpg" width="719" height="935" alt="Toscana Holiday Menu, page 1: appetizers, salads and soups">
+				<img src="menus/HolidayMenu2.jpg" width="726" height="945" alt="Toscana Holiday Menu, page 2: pasta, second courses and seafood">
+			</div>
+
+			<button type="button" class="holiday-popup__continue" data-holiday-close>Continue to Site</button>
 		</div>
 	</dialog>
 
