@@ -1,0 +1,104 @@
+/*[ Holiday menu popup ]
+-----------------------------------------------------------
+Seasonal. To retire it, remove this file, js/holiday-popup.js and the
+two "Holiday menu popup" blocks in index.html.
+*/
+
+/* The site's Bootstrap build sets dialog { display: block }, which would
+   leave a closed dialog on screen. Keep it hidden unless it is open. */
+.holiday-popup:not([open]) {
+  display: none;
+}
+
+.holiday-popup {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  box-sizing: border-box;
+  background: transparent;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.holiday-popup[open] {
+  display: flex;
+}
+
+.holiday-popup::backdrop {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+/* Stop the page behind the popup from scrolling while it is open. */
+html.holiday-popup-open {
+  overflow: hidden;
+}
+
+/* margin: auto centres the menus when they fit and lets them scroll from
+   the top when they do not (align-items: center would clip the top). */
+.holiday-popup__content {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.holiday-popup__content img {
+  display: block;
+  width: calc(50% - 8px);
+  height: auto;
+  max-height: calc(100vh - 40px);
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.holiday-popup__close {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.33);
+}
+
+.holiday-popup__close:hover {
+  background: #e6e6e6;
+}
+
+.holiday-popup__close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .holiday-popup {
+    padding: 70px 15px 20px;
+  }
+
+  .holiday-popup__content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .holiday-popup__content img {
+    width: 100%;
+    max-height: none;
+  }
+}
